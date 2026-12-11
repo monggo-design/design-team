@@ -11,25 +11,37 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="몽고 디자인">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#FFFFFF">
-<style>
-  html,body{margin:0;height:100%;background:#F7F8FA}
-  /* 구글 프로그램을 화면 가득 띄움 */
-  iframe{position:fixed;inset:0;width:100%;height:100%;border:0;padding-top:env(safe-area-inset-top);box-sizing:border-box;background:#F7F8FA}
-  .ld{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font:15px/1.5 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#6B7280}
-  .ld img{width:84px;height:84px;border-radius:22px}
-</style>
-</head>
-<body>
-<div class="ld" id="ld"><img src="apple-touch-icon.png" alt=""><span>불러오는 중...</span></div>
-<iframe id="app" title="MONGGO DESIGN STUDIO" allow="clipboard-read; clipboard-write; fullscreen"></iframe>
 <script>
   // 구글 Apps Script 웹 앱 주소 (배포 관리의 웹 앱 URL)
   var APP_URL = "https://script.google.com/macros/s/AKfycbwYd-xHnL9wxme2FOt4tJHouR3BfkI-iGa_6lHia3KsDePLTXYAl9KogUrJbVlL4yPq/exec";
-  var f = document.getElementById('app');
-  f.onload = function(){ document.getElementById('ld').style.display = 'none'; };
-  f.src = APP_URL;
+  // 홈 화면 아이콘으로 실행했거나 PC에서 열면 바로 프로그램으로 이동
+  var standalone = window.navigator.standalone === true || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
+  var mobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent));
+  if (standalone || !mobile) location.replace(APP_URL);
 </script>
+<style>
+  html,body{margin:0;min-height:100%;background:#F7F8FA;color:#1F2328;font:16px/1.6 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+  .w{max-width:420px;margin:0 auto;padding:56px 24px 40px;text-align:center}
+  .w img{width:112px;height:112px;border-radius:28px;box-shadow:0 0 0 1px #E8EAEF}
+  h1{font-size:22px;margin:18px 0 6px}
+  p{color:#6B7280;margin:0 0 22px;font-size:15px}
+  a.go{display:block;padding:15px;border-radius:14px;background:#F2B705;color:#1E1D1A;font-weight:700;text-decoration:none;font-size:17px}
+  .tip{margin-top:26px;background:#fff;border:1px solid #E8EAEF;border-radius:14px;padding:16px 18px;text-align:left;font-size:14.5px;color:#454C57}
+  .tip b{color:#1F2328}
+</style>
+</head>
+<body>
+<div class="w">
+  <img src="apple-touch-icon.png" alt="">
+  <h1>몽고 디자인 스튜디오</h1>
+  <p>디자인팀 업무 관리 프로그램</p>
+  <a class="go" id="go" href="#">프로그램 열기</a>
+  <div class="tip"><b>홈 화면에 아이콘으로 추가하기</b><br>
+  아이폰: 아래쪽 <b>공유</b> 버튼 → <b>홈 화면에 추가</b><br>
+  안드로이드: 오른쪽 위 <b>⋮</b> → <b>홈 화면에 추가</b><br>
+  추가한 몽이 아이콘을 누르면 프로그램이 바로 열립니다.</div>
+</div>
+<script>document.getElementById('go').href = APP_URL;</script>
 </body>
 </html>
