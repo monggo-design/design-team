@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>몽고 디자인</title>
+<!-- 홈 화면 아이콘 (아이폰·안드로이드) -->
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="몽고 디자인">
+<meta name="theme-color" content="#FFFFFF">
+<script>
+  // 구글 Apps Script 웹 앱 주소 (배포 관리의 웹 앱 URL)
+  var APP_URL = "https://script.google.com/macros/s/AKfycbz7R7I_3UwZipxrablyI8H8nJnRwMYnxYgkHroLkqMJPFfy31TCdN2CZMUshn46LuYC/exec";
+  // 홈 화면 아이콘으로 실행했거나 PC에서 열면 바로 프로그램으로 이동
+  var standalone = window.navigator.standalone === true || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
+  var mobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent));
+  if (standalone || !mobile) location.replace(APP_URL);
+</script>
+<style>
+  html,body{margin:0;min-height:100%;background:#F7F8FA;color:#1F2328;font:16px/1.6 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+  .w{max-width:420px;margin:0 auto;padding:56px 24px 40px;text-align:center}
+  .w img{width:112px;height:112px;border-radius:28px;box-shadow:0 0 0 1px #E8EAEF}
+  h1{font-size:22px;margin:18px 0 6px}
+  p{color:#6B7280;margin:0 0 22px;font-size:15px}
+  a.go{display:block;padding:15px;border-radius:14px;background:#F2B705;color:#1E1D1A;font-weight:700;text-decoration:none;font-size:17px}
+  .tip{margin-top:26px;background:#fff;border:1px solid #E8EAEF;border-radius:14px;padding:16px 18px;text-align:left;font-size:14.5px;color:#454C57}
+  .tip b{color:#1F2328}
+</style>
+</head>
+<body>
+<div class="w">
+  <img src="apple-touch-icon.png" alt="">
+  <h1>몽고 디자인 스튜디오</h1>
+  <p>디자인팀 업무 관리 프로그램</p>
+  <a class="go" id="go" href="#">프로그램 열기</a>
+  <div class="tip"><b>홈 화면에 아이콘으로 추가하기</b><br>
+  아이폰: 아래쪽 <b>공유</b> 버튼 → <b>홈 화면에 추가</b><br>
+  안드로이드: 오른쪽 위 <b>⋮</b> → <b>홈 화면에 추가</b><br>
+  추가한 몽이 아이콘을 누르면 프로그램이 바로 열립니다.</div>
+</div>
+<script>document.getElementById('go').href = APP_URL;</script>
+</body>
+</html>
